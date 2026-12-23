@@ -1,0 +1,4 @@
+patterns 243  chains 1  cycles 98575  compares 107163
+output mismatches 0  scan-out mismatches 0  failing patterns 0
+REPLAY: PASS (0 mismatches)
+scripts/tb_replay.sv:89: $finish called at 985750000 (1ps)

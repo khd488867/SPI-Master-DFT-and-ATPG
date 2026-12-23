@@ -1,0 +1,1352 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.63 (git sha1 3bc26ff4d055adfbba8b424508ab4a36405ffc0b, g++ 15.2.1 -O2 -flto=auto -ffat-lto-objects -fexceptions -fstack-protector-strong -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -O3)
+
+-- Executing script file `scripts/synth_generic.ys' --
+
+1. Executing Verilog-2005 frontend: spi_master.sv
+Parsing SystemVerilog input from `spi_master.sv' to AST representation.
+Generating RTLIL representation for module `\spi_master'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \spi_master
+
+2.2. Analyzing design hierarchy..
+Top module:  \spi_master
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:748$176 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:739$168 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:714$159 in module spi_master.
+Marked 3 switch rules as full_case in process $proc$spi_master.sv:692$157 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:678$155 in module spi_master.
+Marked 4 switch rules as full_case in process $proc$spi_master.sv:641$140 in module spi_master.
+Marked 2 switch rules as full_case in process $proc$spi_master.sv:619$137 in module spi_master.
+Marked 5 switch rules as full_case in process $proc$spi_master.sv:566$120 in module spi_master.
+Marked 4 switch rules as full_case in process $proc$spi_master.sv:500$106 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:485$104 in module spi_master.
+Marked 2 switch rules as full_case in process $proc$spi_master.sv:464$92 in module spi_master.
+Marked 3 switch rules as full_case in process $proc$spi_master.sv:442$88 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:430$85 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:423$72 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:415$67 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:384$48 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:379$41 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:370$38 in module spi_master.
+Marked 2 switch rules as full_case in process $proc$spi_master.sv:328$23 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:264$17 in module spi_master.
+Marked 1 switch rules as full_case in process $proc$spi_master.sv:251$16 in module spi_master.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 10 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~72 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\spi_master.$proc$spi_master.sv:748$176'.
+     1/4: $0\irq_error[0:0]
+     2/4: $0\irq_done[0:0]
+     3/4: $0\irq_rx_ready[0:0]
+     4/4: $0\irq_tx_empty[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:739$168'.
+     1/1: $0\rx_empty_q[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:714$159'.
+     1/2: $0\status_error[0:0]
+     2/2: $0\status_done_sticky[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:692$157'.
+     1/1: $0\cs_q[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:678$155'.
+     1/2: $0\miso_s1[0:0]
+     2/2: $0\miso_s0[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:641$140'.
+     1/1: $0\mosi_q[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:619$137'.
+     1/1: $0\sclk_q[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:566$120'.
+     1/3: $0\bit_ctr[4:0]
+     2/3: $0\rx_sr[31:0]
+     3/3: $0\tx_sr[31:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:500$106'.
+     1/6: $4\state_d[2:0]
+     2/6: $3\state_d[2:0]
+     3/6: $2\start_taken[0:0]
+     4/6: $2\state_d[2:0]
+     5/6: $1\start_taken[0:0]
+     6/6: $1\state_d[2:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:485$104'.
+     1/1: $0\state_q[2:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:464$92'.
+     1/1: $0\sclk_phase[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:442$88'.
+     1/2: $0\sclk_tick[0:0]
+     2/2: $0\div_ctr[15:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:430$85'.
+     1/1: $0\rx_rptr[2:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:423$72'.
+     1/3: $1$memwr$\rx_mem$spi_master.sv:425$2_EN[31:0]$80
+     2/3: $1$memwr$\rx_mem$spi_master.sv:425$2_DATA[31:0]$79
+     3/3: $1$memwr$\rx_mem$spi_master.sv:425$2_ADDR[1:0]$78
+Creating decoders for process `\spi_master.$proc$spi_master.sv:415$67'.
+     1/1: $0\rx_wptr[2:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:384$48'.
+     1/1: $0\tx_rptr[2:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:379$41'.
+     1/3: $1$memwr$\tx_mem$spi_master.sv:381$1_EN[31:0]$47
+     2/3: $1$memwr$\tx_mem$spi_master.sv:381$1_DATA[31:0]$46
+     3/3: $1$memwr$\tx_mem$spi_master.sv:381$1_ADDR[1:0]$45
+Creating decoders for process `\spi_master.$proc$spi_master.sv:370$38'.
+     1/1: $0\tx_wptr[2:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:328$23'.
+     1/2: $2\apb_prdata[31:0]
+     2/2: $1\apb_prdata[31:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:264$17'.
+     1/14: $0\reg_clk_div[15:0] [15:8]
+     2/14: $0\reg_clk_div[15:0] [7:0]
+     3/14: $0\reg_error_irq_en[0:0]
+     4/14: $0\reg_done_irq_en[0:0]
+     5/14: $0\reg_rx_ready_irq_en[0:0]
+     6/14: $0\reg_tx_empty_irq_en[0:0]
+     7/14: $0\start_req[0:0]
+     8/14: $0\reg_cs_value[0:0]
+     9/14: $0\reg_manual_cs_en[0:0]
+    10/14: $0\reg_frame_size[1:0]
+    11/14: $0\reg_lsb_first[0:0]
+    12/14: $0\reg_cpha[0:0]
+    13/14: $0\reg_cpol[0:0]
+    14/14: $0\reg_enable[0:0]
+Creating decoders for process `\spi_master.$proc$spi_master.sv:251$16'.
+     1/1: $1\frame_bits_m1[4:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\spi_master.\state_d' from process `\spi_master.$proc$spi_master.sv:500$106'.
+No latch inferred for signal `\spi_master.\start_taken' from process `\spi_master.$proc$spi_master.sv:500$106'.
+No latch inferred for signal `\spi_master.\apb_prdata' from process `\spi_master.$proc$spi_master.sv:328$23'.
+No latch inferred for signal `\spi_master.\frame_bits_m1' from process `\spi_master.$proc$spi_master.sv:251$16'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\spi_master.\irq_tx_empty' using process `\spi_master.$proc$spi_master.sv:748$176'.
+  created $dff cell `$procdff$632' with positive edge clock.
+Creating register for signal `\spi_master.\irq_rx_ready' using process `\spi_master.$proc$spi_master.sv:748$176'.
+  created $dff cell `$procdff$633' with positive edge clock.
+Creating register for signal `\spi_master.\irq_done' using process `\spi_master.$proc$spi_master.sv:748$176'.
+  created $dff cell `$procdff$634' with positive edge clock.
+Creating register for signal `\spi_master.\irq_error' using process `\spi_master.$proc$spi_master.sv:748$176'.
+  created $dff cell `$procdff$635' with positive edge clock.
+Creating register for signal `\spi_master.\rx_empty_q' using process `\spi_master.$proc$spi_master.sv:739$168'.
+  created $dff cell `$procdff$636' with positive edge clock.
+Creating register for signal `\spi_master.\status_done_sticky' using process `\spi_master.$proc$spi_master.sv:714$159'.
+  created $dff cell `$procdff$637' with positive edge clock.
+Creating register for signal `\spi_master.\status_error' using process `\spi_master.$proc$spi_master.sv:714$159'.
+  created $dff cell `$procdff$638' with positive edge clock.
+Creating register for signal `\spi_master.\cs_q' using process `\spi_master.$proc$spi_master.sv:692$157'.
+  created $dff cell `$procdff$639' with positive edge clock.
+Creating register for signal `\spi_master.\miso_s0' using process `\spi_master.$proc$spi_master.sv:678$155'.
+  created $dff cell `$procdff$640' with positive edge clock.
+Creating register for signal `\spi_master.\miso_s1' using process `\spi_master.$proc$spi_master.sv:678$155'.
+  created $dff cell `$procdff$641' with positive edge clock.
+Creating register for signal `\spi_master.\mosi_q' using process `\spi_master.$proc$spi_master.sv:641$140'.
+  created $dff cell `$procdff$642' with positive edge clock.
+Creating register for signal `\spi_master.\sclk_q' using process `\spi_master.$proc$spi_master.sv:619$137'.
+  created $dff cell `$procdff$643' with positive edge clock.
+Creating register for signal `\spi_master.\tx_sr' using process `\spi_master.$proc$spi_master.sv:566$120'.
+  created $dff cell `$procdff$644' with positive edge clock.
+Creating register for signal `\spi_master.\rx_sr' using process `\spi_master.$proc$spi_master.sv:566$120'.
+  created $dff cell `$procdff$645' with positive edge clock.
+Creating register for signal `\spi_master.\bit_ctr' using process `\spi_master.$proc$spi_master.sv:566$120'.
+  created $dff cell `$procdff$646' with positive edge clock.
+Creating register for signal `\spi_master.\state_q' using process `\spi_master.$proc$spi_master.sv:485$104'.
+  created $dff cell `$procdff$647' with positive edge clock.
+Creating register for signal `\spi_master.\sclk_phase' using process `\spi_master.$proc$spi_master.sv:464$92'.
+  created $dff cell `$procdff$648' with positive edge clock.
+Creating register for signal `\spi_master.\div_ctr' using process `\spi_master.$proc$spi_master.sv:442$88'.
+  created $dff cell `$procdff$649' with positive edge clock.
+Creating register for signal `\spi_master.\sclk_tick' using process `\spi_master.$proc$spi_master.sv:442$88'.
+  created $dff cell `$procdff$650' with positive edge clock.
+Creating register for signal `\spi_master.\rx_rptr' using process `\spi_master.$proc$spi_master.sv:430$85'.
+  created $dff cell `$procdff$651' with positive edge clock.
+Creating register for signal `\spi_master.$memwr$\rx_mem$spi_master.sv:425$2_ADDR' using process `\spi_master.$proc$spi_master.sv:423$72'.
+  created $dff cell `$procdff$652' with positive edge clock.
+Creating register for signal `\spi_master.$memwr$\rx_mem$spi_master.sv:425$2_DATA' using process `\spi_master.$proc$spi_master.sv:423$72'.
+  created $dff cell `$procdff$653' with positive edge clock.
+Creating register for signal `\spi_master.$memwr$\rx_mem$spi_master.sv:425$2_EN' using process `\spi_master.$proc$spi_master.sv:423$72'.
+  created $dff cell `$procdff$654' with positive edge clock.
+Creating register for signal `\spi_master.\rx_wptr' using process `\spi_master.$proc$spi_master.sv:415$67'.
+  created $dff cell `$procdff$655' with positive edge clock.
+Creating register for signal `\spi_master.\tx_rptr' using process `\spi_master.$proc$spi_master.sv:384$48'.
+  created $dff cell `$procdff$656' with positive edge clock.
+Creating register for signal `\spi_master.$memwr$\tx_mem$spi_master.sv:381$1_ADDR' using process `\spi_master.$proc$spi_master.sv:379$41'.
+  created $dff cell `$procdff$657' with positive edge clock.
+Creating register for signal `\spi_master.$memwr$\tx_mem$spi_master.sv:381$1_DATA' using process `\spi_master.$proc$spi_master.sv:379$41'.
+  created $dff cell `$procdff$658' with positive edge clock.
+Creating register for signal `\spi_master.$memwr$\tx_mem$spi_master.sv:381$1_EN' using process `\spi_master.$proc$spi_master.sv:379$41'.
+  created $dff cell `$procdff$659' with positive edge clock.
+Creating register for signal `\spi_master.\tx_wptr' using process `\spi_master.$proc$spi_master.sv:370$38'.
+  created $dff cell `$procdff$660' with positive edge clock.
+Creating register for signal `\spi_master.\reg_enable' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$661' with positive edge clock.
+Creating register for signal `\spi_master.\reg_cpol' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$662' with positive edge clock.
+Creating register for signal `\spi_master.\reg_cpha' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$663' with positive edge clock.
+Creating register for signal `\spi_master.\reg_lsb_first' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$664' with positive edge clock.
+Creating register for signal `\spi_master.\reg_frame_size' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$665' with positive edge clock.
+Creating register for signal `\spi_master.\reg_manual_cs_en' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$666' with positive edge clock.
+Creating register for signal `\spi_master.\reg_cs_value' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$667' with positive edge clock.
+Creating register for signal `\spi_master.\reg_clk_div' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$668' with positive edge clock.
+Creating register for signal `\spi_master.\reg_tx_empty_irq_en' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$669' with positive edge clock.
+Creating register for signal `\spi_master.\reg_rx_ready_irq_en' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$670' with positive edge clock.
+Creating register for signal `\spi_master.\reg_done_irq_en' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$671' with positive edge clock.
+Creating register for signal `\spi_master.\reg_error_irq_en' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$672' with positive edge clock.
+Creating register for signal `\spi_master.\start_req' using process `\spi_master.$proc$spi_master.sv:264$17'.
+  created $dff cell `$procdff$673' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `\spi_master.$proc$spi_master.sv:748$176'.
+Removing empty process `spi_master.$proc$spi_master.sv:748$176'.
+Found and cleaned up 1 empty switch in `\spi_master.$proc$spi_master.sv:739$168'.
+Removing empty process `spi_master.$proc$spi_master.sv:739$168'.
+Found and cleaned up 4 empty switches in `\spi_master.$proc$spi_master.sv:714$159'.
+Removing empty process `spi_master.$proc$spi_master.sv:714$159'.
+Found and cleaned up 3 empty switches in `\spi_master.$proc$spi_master.sv:692$157'.
+Removing empty process `spi_master.$proc$spi_master.sv:692$157'.
+Found and cleaned up 1 empty switch in `\spi_master.$proc$spi_master.sv:678$155'.
+Removing empty process `spi_master.$proc$spi_master.sv:678$155'.
+Found and cleaned up 7 empty switches in `\spi_master.$proc$spi_master.sv:641$140'.
+Removing empty process `spi_master.$proc$spi_master.sv:641$140'.
+Found and cleaned up 3 empty switches in `\spi_master.$proc$spi_master.sv:619$137'.
+Removing empty process `spi_master.$proc$spi_master.sv:619$137'.
+Found and cleaned up 8 empty switches in `\spi_master.$proc$spi_master.sv:566$120'.
+Removing empty process `spi_master.$proc$spi_master.sv:566$120'.
+Found and cleaned up 4 empty switches in `\spi_master.$proc$spi_master.sv:500$106'.
+Removing empty process `spi_master.$proc$spi_master.sv:500$106'.
+Found and cleaned up 1 empty switch in `\spi_master.$proc$spi_master.sv:485$104'.
+Removing empty process `spi_master.$proc$spi_master.sv:485$104'.
+Found and cleaned up 3 empty switches in `\spi_master.$proc$spi_master.sv:464$92'.
+Removing empty process `spi_master.$proc$spi_master.sv:464$92'.
+Found and cleaned up 3 empty switches in `\spi_master.$proc$spi_master.sv:442$88'.
+Removing empty process `spi_master.$proc$spi_master.sv:442$88'.
+Found and cleaned up 2 empty switches in `\spi_master.$proc$spi_master.sv:430$85'.
+Removing empty process `spi_master.$proc$spi_master.sv:430$85'.
+Found and cleaned up 1 empty switch in `\spi_master.$proc$spi_master.sv:423$72'.
+Removing empty process `spi_master.$proc$spi_master.sv:423$72'.
+Found and cleaned up 2 empty switches in `\spi_master.$proc$spi_master.sv:415$67'.
+Removing empty process `spi_master.$proc$spi_master.sv:415$67'.
+Found and cleaned up 2 empty switches in `\spi_master.$proc$spi_master.sv:384$48'.
+Removing empty process `spi_master.$proc$spi_master.sv:384$48'.
+Found and cleaned up 1 empty switch in `\spi_master.$proc$spi_master.sv:379$41'.
+Removing empty process `spi_master.$proc$spi_master.sv:379$41'.
+Found and cleaned up 2 empty switches in `\spi_master.$proc$spi_master.sv:370$38'.
+Removing empty process `spi_master.$proc$spi_master.sv:370$38'.
+Found and cleaned up 2 empty switches in `\spi_master.$proc$spi_master.sv:328$23'.
+Removing empty process `spi_master.$proc$spi_master.sv:328$23'.
+Found and cleaned up 11 empty switches in `\spi_master.$proc$spi_master.sv:264$17'.
+Removing empty process `spi_master.$proc$spi_master.sv:264$17'.
+Found and cleaned up 1 empty switch in `\spi_master.$proc$spi_master.sv:251$16'.
+Removing empty process `spi_master.$proc$spi_master.sv:251$16'.
+Cleaned up 72 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+<suppressed ~76 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 390 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 315 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 310 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 309 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 308 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+<suppressed ~246 debug messages>
+Removed a total of 82 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$460.
+    dead port 2/2 on $mux $procmux$368.
+    dead port 2/2 on $mux $procmux$358.
+    dead port 2/2 on $mux $procmux$348.
+    dead port 2/2 on $mux $procmux$340.
+Removed 5 multiplexer ports.
+<suppressed ~250 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+    Consolidated identical input bits for $mux cell $procmux$438:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$438_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$438_Y [0]
+      New connections: $procmux$438_Y [31:1] = { $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$419:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$419_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$419_Y [0]
+      New connections: $procmux$419_Y [31:1] = { $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] $procmux$419_Y [0] }
+  Optimizing cells in module \spi_master.
+Performed a total of 2 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 303 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 300 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$671 ($dff) from module spi_master (D = $procmux$504_Y, Q = \reg_done_irq_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$676 ($sdff) from module spi_master (D = \apb_pwdata [2], Q = \reg_done_irq_en).
+Adding SRST signal on $procdff$672 ($dff) from module spi_master (D = $procmux$495_Y, Q = \reg_error_irq_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$680 ($sdff) from module spi_master (D = \apb_pwdata [3], Q = \reg_error_irq_en).
+Adding SRST signal on $procdff$673 ($dff) from module spi_master (D = $procmux$538_Y, Q = \start_req, rval = 1'0).
+Adding SRST signal on $procdff$632 ($dff) from module spi_master (D = $procmux$221_Y, Q = \irq_tx_empty, rval = 1'0).
+Adding SRST signal on $procdff$633 ($dff) from module spi_master (D = $procmux$212_Y, Q = \irq_rx_ready, rval = 1'0).
+Adding SRST signal on $procdff$634 ($dff) from module spi_master (D = $procmux$203_Y, Q = \irq_done, rval = 1'0).
+Adding SRST signal on $procdff$635 ($dff) from module spi_master (D = $procmux$194_Y, Q = \irq_error, rval = 1'0).
+Adding SRST signal on $procdff$636 ($dff) from module spi_master (D = $eq$spi_master.sv:243$13_Y, Q = \rx_empty_q, rval = 1'1).
+Adding SRST signal on $procdff$637 ($dff) from module spi_master (D = $procmux$236_Y, Q = \status_done_sticky, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$690 ($sdff) from module spi_master (D = 1'1, Q = \status_done_sticky).
+Adding SRST signal on $procdff$638 ($dff) from module spi_master (D = $procmux$229_Y, Q = \status_error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$696 ($sdff) from module spi_master (D = 1'1, Q = \status_error).
+Adding SRST signal on $procdff$639 ($dff) from module spi_master (D = $procmux$247_Y, Q = \cs_q, rval = 1'1).
+Adding SRST signal on $procdff$640 ($dff) from module spi_master (D = \spi_miso_i, Q = \miso_s0, rval = 1'0).
+Adding SRST signal on $procdff$641 ($dff) from module spi_master (D = \miso_s0, Q = \miso_s1, rval = 1'0).
+Adding SRST signal on $procdff$642 ($dff) from module spi_master (D = $procmux$271_Y, Q = \mosi_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$705 ($sdff) from module spi_master (D = $procmux$271_Y, Q = \mosi_q).
+Adding SRST signal on $procdff$643 ($dff) from module spi_master (D = $procmux$279_Y, Q = \sclk_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$715 ($sdff) from module spi_master (D = $procmux$279_Y, Q = \sclk_q).
+Adding SRST signal on $procdff$644 ($dff) from module spi_master (D = $procmux$331_Y, Q = \tx_sr, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$719 ($sdff) from module spi_master (D = $procmux$331_Y, Q = \tx_sr).
+Adding SRST signal on $procdff$645 ($dff) from module spi_master (D = $procmux$311_Y, Q = \rx_sr, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$729 ($sdff) from module spi_master (D = $procmux$309_Y, Q = \rx_sr).
+Adding SRST signal on $procdff$646 ($dff) from module spi_master (D = $procmux$294_Y, Q = \bit_ctr, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$741 ($sdff) from module spi_master (D = $procmux$289_Y, Q = \bit_ctr).
+Adding SRST signal on $procdff$647 ($dff) from module spi_master (D = \state_d, Q = \state_q, rval = 3'000).
+Adding SRST signal on $procdff$670 ($dff) from module spi_master (D = $procmux$513_Y, Q = \reg_rx_ready_irq_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$750 ($sdff) from module spi_master (D = \apb_pwdata [1], Q = \reg_rx_ready_irq_en).
+Adding SRST signal on $procdff$669 ($dff) from module spi_master (D = $procmux$522_Y, Q = \reg_tx_empty_irq_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$754 ($sdff) from module spi_master (D = \apb_pwdata [0], Q = \reg_tx_empty_irq_en).
+Adding SRST signal on $procdff$648 ($dff) from module spi_master (D = $procmux$390_Y, Q = \sclk_phase, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$758 ($sdff) from module spi_master (D = $procmux$390_Y, Q = \sclk_phase).
+Adding SRST signal on $procdff$649 ($dff) from module spi_master (D = $add$spi_master.sv:451$91_Y, Q = \div_ctr, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$650 ($dff) from module spi_master (D = $procmux$397_Y, Q = \sclk_tick, rval = 1'0).
+Adding SRST signal on $procdff$651 ($dff) from module spi_master (D = $procmux$413_Y, Q = \rx_rptr, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$772 ($sdff) from module spi_master (D = $add$spi_master.sv:434$87_Y, Q = \rx_rptr).
+Adding SRST signal on $procdff$655 ($dff) from module spi_master (D = $procmux$427_Y, Q = \rx_wptr, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$774 ($sdff) from module spi_master (D = $add$spi_master.sv:419$71_Y, Q = \rx_wptr).
+Adding SRST signal on $procdff$656 ($dff) from module spi_master (D = $procmux$432_Y, Q = \tx_rptr, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$776 ($sdff) from module spi_master (D = $add$spi_master.sv:388$50_Y, Q = \tx_rptr).
+Adding SRST signal on $procdff$668 ($dff) from module spi_master (D = { $procmux$473_Y $procmux$486_Y }, Q = \reg_clk_div, rval = 16'0000000000000100).
+Adding EN signal on $auto$ff.cc:337:slice$778 ($sdff) from module spi_master (D = \apb_pwdata [15:8], Q = \reg_clk_div [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$778 ($sdff) from module spi_master (D = \apb_pwdata [7:0], Q = \reg_clk_div [7:0]).
+Adding SRST signal on $procdff$660 ($dff) from module spi_master (D = $procmux$446_Y, Q = \tx_wptr, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$789 ($sdff) from module spi_master (D = $add$spi_master.sv:374$40_Y, Q = \tx_wptr).
+Adding SRST signal on $procdff$661 ($dff) from module spi_master (D = $procmux$622_Y, Q = \reg_enable, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$791 ($sdff) from module spi_master (D = \apb_pwdata [0], Q = \reg_enable).
+Adding SRST signal on $procdff$662 ($dff) from module spi_master (D = $procmux$610_Y, Q = \reg_cpol, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$795 ($sdff) from module spi_master (D = \apb_pwdata [2], Q = \reg_cpol).
+Adding SRST signal on $procdff$663 ($dff) from module spi_master (D = $procmux$598_Y, Q = \reg_cpha, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$799 ($sdff) from module spi_master (D = \apb_pwdata [3], Q = \reg_cpha).
+Adding SRST signal on $procdff$664 ($dff) from module spi_master (D = $procmux$586_Y, Q = \reg_lsb_first, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$803 ($sdff) from module spi_master (D = \apb_pwdata [4], Q = \reg_lsb_first).
+Adding SRST signal on $procdff$665 ($dff) from module spi_master (D = $procmux$574_Y, Q = \reg_frame_size, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$807 ($sdff) from module spi_master (D = \apb_pwdata [6:5], Q = \reg_frame_size).
+Adding SRST signal on $procdff$666 ($dff) from module spi_master (D = $procmux$562_Y, Q = \reg_manual_cs_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$811 ($sdff) from module spi_master (D = \apb_pwdata [7], Q = \reg_manual_cs_en).
+Adding SRST signal on $procdff$667 ($dff) from module spi_master (D = $procmux$550_Y, Q = \reg_cs_value, rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$815 ($sdff) from module spi_master (D = \apb_pwdata [8], Q = \reg_cs_value).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 105 unused cells and 419 unused wires.
+<suppressed ~106 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+<suppressed ~4 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~130 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 236 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 223 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 221 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$749 ($sdff) from module spi_master (D = \state_d, Q = \state_q).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~130 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 224 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$746 ($sdffe) from module spi_master (D = $add$spi_master.sv:601$133_Y, Q = \bit_ctr).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+4.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~128 debug messages>
+
+4.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:252:make_patterns_logic$830: { $logic_and$spi_master.sv:467$94_Y \sclk_phase $auto$rtlil.cc:3339:Not$828 }
+  Optimizing cells in module \spi_master.
+Performed a total of 1 changes.
+
+4.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 225 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+4.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+4.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+4.30. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.31. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~128 debug messages>
+
+4.32. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+4.33. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 224 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+4.34. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+4.36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+4.37. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing FSM pass (extract and optimize FSM).
+
+5.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+5.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 224 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~128 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 224 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY pass.
+
+7.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing spi_master.rx_mem write port 0.
+  Analyzing spi_master.tx_mem write port 0.
+
+7.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\rx_mem'[0] in module `\spi_master': no output FF found.
+Checking read port `\tx_mem'[0] in module `\spi_master': no output FF found.
+Checking read port address `\rx_mem'[0] in module `\spi_master': merged address FF to cell.
+Checking read port address `\tx_mem'[0] in module `\spi_master': merged address FF to cell.
+
+7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+7.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+7.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \rx_mem in module \spi_master:
+  created 4 $dff cells and 0 static cells of width 32.
+Extracted addr FF from read port 0 of spi_master.rx_mem: $\rx_mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \tx_mem in module \spi_master:
+  created 4 $dff cells and 0 static cells of width 32.
+Extracted addr FF from read port 0 of spi_master.tx_mem: $\tx_mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+<suppressed ~8 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 268 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~251 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 268 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\rx_mem$rdreg[0] ($dff) from module spi_master (D = $auto$rtlil.cc:3474:Mux$835, Q = $\rx_mem$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\tx_mem$rdreg[0] ($dff) from module spi_master (D = $auto$rtlil.cc:3474:Mux$840, Q = $\tx_mem$rdreg[0]$q, rval = 2'00).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 2 unused cells and 22 unused wires.
+<suppressed ~3 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~249 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 266 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\rx_mem[0]$843 ($dff) from module spi_master (D = $0$memwr$\rx_mem$spi_master.sv:425$2_DATA[31:0]$74, Q = \rx_mem[0]).
+Adding EN signal on $memory\rx_mem[1]$845 ($dff) from module spi_master (D = $0$memwr$\rx_mem$spi_master.sv:425$2_DATA[31:0]$74, Q = \rx_mem[1]).
+Adding EN signal on $memory\rx_mem[2]$847 ($dff) from module spi_master (D = $0$memwr$\rx_mem$spi_master.sv:425$2_DATA[31:0]$74, Q = \rx_mem[2]).
+Adding EN signal on $memory\rx_mem[3]$849 ($dff) from module spi_master (D = $0$memwr$\rx_mem$spi_master.sv:425$2_DATA[31:0]$74, Q = \rx_mem[3]).
+Adding EN signal on $memory\tx_mem[0]$892 ($dff) from module spi_master (D = $0$memwr$\tx_mem$spi_master.sv:381$1_DATA[31:0]$43, Q = \tx_mem[0]).
+Adding EN signal on $memory\tx_mem[1]$894 ($dff) from module spi_master (D = $0$memwr$\tx_mem$spi_master.sv:381$1_DATA[31:0]$43, Q = \tx_mem[1]).
+Adding EN signal on $memory\tx_mem[2]$896 ($dff) from module spi_master (D = $0$memwr$\tx_mem$spi_master.sv:381$1_DATA[31:0]$43, Q = \tx_mem[2]).
+Adding EN signal on $memory\tx_mem[3]$898 ($dff) from module spi_master (D = $0$memwr$\tx_mem$spi_master.sv:381$1_DATA[31:0]$43, Q = \tx_mem[3]).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~181 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing SYNTH pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \spi_master
+
+9.1.2. Analyzing design hierarchy..
+Top module:  \spi_master
+Removed 0 unused modules.
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.5. Executing CHECK pass (checking for obvious problems).
+Checking module spi_master...
+Found and reported 0 problems.
+
+9.6. Executing OPT pass (performing simple optimizations).
+
+9.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~181 debug messages>
+
+9.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+9.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+9.7. Executing FSM pass (extract and optimize FSM).
+
+9.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+9.8. Executing OPT pass (performing simple optimizations).
+
+9.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~181 debug messages>
+
+9.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+9.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+9.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell spi_master.$auto$opt_dff.cc:235:make_patterns_logic$821 ($ne).
+Removed top 1 bits (of 2) from port B of cell spi_master.$auto$opt_dff.cc:235:make_patterns_logic$738 ($ne).
+Removed top 1 bits (of 3) from port B of cell spi_master.$auto$opt_dff.cc:235:make_patterns_logic$724 ($ne).
+Removed top 1 bits (of 4) from port B of cell spi_master.$auto$opt_dff.cc:235:make_patterns_logic$710 ($ne).
+Removed top 1 bits (of 4) from port B of cell spi_master.$auto$opt_dff.cc:235:make_patterns_logic$708 ($ne).
+Removed top 8 bits (of 12) from port B of cell spi_master.$eq$spi_master.sv:745$172 ($eq).
+Removed top 2 bits (of 3) from mux cell spi_master.$procmux$338 ($mux).
+Removed top 1 bits (of 3) from port B of cell spi_master.$procmux$380_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell spi_master.$procmux$381_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell spi_master.$procmux$382_CMP0 ($eq).
+Removed top 7 bits (of 12) from port B of cell spi_master.$procmux$454_CMP0 ($eq).
+Removed top 7 bits (of 12) from port B of cell spi_master.$procmux$456_CMP0 ($eq).
+Removed top 9 bits (of 12) from port B of cell spi_master.$procmux$458_CMP0 ($eq).
+Removed top 8 bits (of 12) from port B of cell spi_master.$procmux$485_CMP0 ($eq).
+Removed top 7 bits (of 12) from port B of cell spi_master.$procmux$521_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell spi_master.$procmux$630_CMP0 ($eq).
+Removed top 2 bits (of 3) from wire spi_master.$4\state_d[2:0].
+
+9.10. Executing PEEPOPT pass (run peephole optimizers).
+
+9.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+9.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module spi_master:
+  creating $macc model for $add$spi_master.sv:607$136 ($add).
+  creating $macc model for $add$spi_master.sv:451$91 ($add).
+  creating $macc model for $add$spi_master.sv:434$87 ($add).
+  creating $macc model for $add$spi_master.sv:419$71 ($add).
+  creating $macc model for $add$spi_master.sv:388$50 ($add).
+  creating $macc model for $add$spi_master.sv:374$40 ($add).
+  creating $macc model for $sub$spi_master.sv:242$12 ($sub).
+  creating $macc model for $sub$spi_master.sv:237$8 ($sub).
+  creating $alu model for $macc $sub$spi_master.sv:237$8.
+  creating $alu model for $macc $sub$spi_master.sv:242$12.
+  creating $alu model for $macc $add$spi_master.sv:374$40.
+  creating $alu model for $macc $add$spi_master.sv:388$50.
+  creating $alu model for $macc $add$spi_master.sv:419$71.
+  creating $alu model for $macc $add$spi_master.sv:434$87.
+  creating $alu model for $macc $add$spi_master.sv:451$91.
+  creating $alu model for $macc $add$spi_master.sv:607$136.
+  creating $alu model for $eq$spi_master.sv:243$13 ($eq): merged with $sub$spi_master.sv:242$12.
+  creating $alu model for $eq$spi_master.sv:238$9 ($eq): merged with $sub$spi_master.sv:237$8.
+  creating $alu cell for $add$spi_master.sv:607$136: $auto$alumacc.cc:512:replace_alu$952
+  creating $alu cell for $add$spi_master.sv:451$91: $auto$alumacc.cc:512:replace_alu$955
+  creating $alu cell for $add$spi_master.sv:434$87: $auto$alumacc.cc:512:replace_alu$958
+  creating $alu cell for $add$spi_master.sv:419$71: $auto$alumacc.cc:512:replace_alu$961
+  creating $alu cell for $add$spi_master.sv:388$50: $auto$alumacc.cc:512:replace_alu$964
+  creating $alu cell for $add$spi_master.sv:374$40: $auto$alumacc.cc:512:replace_alu$967
+  creating $alu cell for $sub$spi_master.sv:242$12, $eq$spi_master.sv:243$13: $auto$alumacc.cc:512:replace_alu$970
+  creating $alu cell for $sub$spi_master.sv:237$8, $eq$spi_master.sv:238$9: $auto$alumacc.cc:512:replace_alu$975
+  created 8 $alu and 0 $macc cells.
+
+9.13. Executing SHARE pass (SAT-based resource sharing).
+
+9.14. Executing OPT pass (performing simple optimizations).
+
+9.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~181 debug messages>
+
+9.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+9.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+9.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~181 debug messages>
+
+9.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+9.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 258 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.15. Executing MEMORY pass.
+
+9.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+9.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+9.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+9.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+9.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.17. Executing OPT pass (performing simple optimizations).
+
+9.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+<suppressed ~30 debug messages>
+
+9.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 235 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 0 unused cells and 23 unused wires.
+<suppressed ~1 debug messages>
+
+9.17.5. Finished fast OPT passes.
+
+9.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9.19. Executing OPT pass (performing simple optimizations).
+
+9.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+<suppressed ~2 debug messages>
+
+9.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 235 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~124 debug messages>
+
+9.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+    Consolidated identical input bits for $pmux cell $procmux$628:
+      Old ports: A=5'11111, B=15'001110111110111, Y=\frame_bits_m1
+      New ports: A=2'11, B=6'000110, Y=\frame_bits_m1 [4:3]
+      New connections: \frame_bits_m1 [2:0] = 3'111
+    Consolidated identical input bits for $mux cell $ternary$spi_master.sv:406$56:
+      Old ports: A=\rx_sr, B={ 8'00000000 \rx_sr [23:0] }, Y=$ternary$spi_master.sv:406$56_Y
+      New ports: A=\rx_sr [31:24], B=8'00000000, Y=$ternary$spi_master.sv:406$56_Y [31:24]
+      New connections: $ternary$spi_master.sv:406$56_Y [23:0] = \rx_sr [23:0]
+  Optimizing cells in module \spi_master.
+    Consolidated identical input bits for $mux cell $ternary$spi_master.sv:405$57:
+      Old ports: A=$ternary$spi_master.sv:406$56_Y, B={ 16'0000000000000000 \rx_sr [15:0] }, Y=$ternary$spi_master.sv:405$57_Y
+      New ports: A={ $ternary$spi_master.sv:406$56_Y [31:24] \rx_sr [23:16] }, B=16'0000000000000000, Y=$ternary$spi_master.sv:405$57_Y [31:16]
+      New connections: $ternary$spi_master.sv:405$57_Y [15:0] = \rx_sr [15:0]
+  Optimizing cells in module \spi_master.
+    Consolidated identical input bits for $mux cell $ternary$spi_master.sv:404$58:
+      Old ports: A=$ternary$spi_master.sv:405$57_Y, B={ 24'000000000000000000000000 \rx_sr [7:0] }, Y=$ternary$spi_master.sv:404$58_Y
+      New ports: A={ $ternary$spi_master.sv:405$57_Y [31:16] \rx_sr [15:8] }, B=24'000000000000000000000000, Y=$ternary$spi_master.sv:404$58_Y [31:8]
+      New connections: $ternary$spi_master.sv:404$58_Y [7:0] = \rx_sr [7:0]
+  Optimizing cells in module \spi_master.
+Performed a total of 4 changes.
+
+9.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 235 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.19.6. Executing OPT_SHARE pass.
+
+9.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~124 debug messages>
+
+9.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_master.
+Performed a total of 0 changes.
+
+9.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 235 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Removed a total of 0 cells.
+
+9.19.14. Executing OPT_SHARE pass.
+
+9.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+
+9.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+
+9.19.18. Finished fast OPT passes. (There is nothing left to do.)
+
+9.20. Executing TECHMAP pass (map to technology primitives).
+
+9.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+9.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$56f7ce6d87f8add68ca646dc02d7695a3189f8e5\_90_pmux for cells of type $pmux.
+Using template $paramod$c96def1cdcef2eee3c62e5dfb7ba2dd09c9f74dd\_90_pmux for cells of type $pmux.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1072 debug messages>
+
+9.21. Executing OPT pass (performing simple optimizations).
+
+9.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_master.
+<suppressed ~981 debug messages>
+
+9.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_master'.
+Computing hashes of 1727 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 1646 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 1621 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+Computing hashes of 1608 cells of `\spi_master'.
+Finding duplicate cells in `\spi_master'.
+<suppressed ~357 debug messages>
+Removed a total of 119 cells.
+
+9.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_master..
+Removed 34 unused cells and 704 unused wires.
+<suppressed ~35 debug messages>
+
+9.21.5. Finished fast OPT passes.
+
+9.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `spi_master'. Setting top module to spi_master.
+
+9.22.1. Analyzing design hierarchy..
+Top module:  \spi_master
+
+9.22.2. Analyzing design hierarchy..
+Top module:  \spi_master
+Removed 0 unused modules.
+
+9.23. Printing statistics.
+
+=== spi_master ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      359 wires
+     2156 wire bits
+       89 public wires
+      688 public wire bits
+       16 ports
+       92 port bits
+     1574 cells
+      178   $_AND_
+      256   $_DFFE_PP_
+      726   $_MUX_
+       55   $_NOT_
+      157   $_OR_
+       76   $_SDFFE_PN0P_
+        2   $_SDFFE_PN1P_
+        1   $_SDFFE_PP0N_
+       38   $_SDFFE_PP0P_
+       12   $_SDFF_PN0_
+        2   $_SDFF_PN1_
+       16   $_SDFF_PP0_
+       55   $_XOR_
+
+9.24. Executing CHECK pass (checking for obvious problems).
+Checking module spi_master...
+Found and reported 0 problems.
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module spi_master...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== spi_master ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      359 wires
+     2156 wire bits
+       89 public wires
+      688 public wire bits
+       16 ports
+       92 port bits
+     1574 cells
+      178   $_AND_
+      256   $_DFFE_PP_
+      726   $_MUX_
+       55   $_NOT_
+      157   $_OR_
+       76   $_SDFFE_PN0P_
+        2   $_SDFFE_PN1P_
+        1   $_SDFFE_PP0N_
+       38   $_SDFFE_PP0P_
+       12   $_SDFF_PN0_
+        2   $_SDFF_PN1_
+       16   $_SDFF_PP0_
+       55   $_XOR_
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\spi_master'.
+
+13. Executing JSON backend.
+
+End of script. Logfile hash: f36bfe7c97, CPU: user 0.58s system 0.04s, MEM: 23.31 MB peak
+Yosys 0.63 (git sha1 3bc26ff4d055adfbba8b424508ab4a36405ffc0b, g++ 15.2.1 -O2 -flto=auto -ffat-lto-objects -fexceptions -fstack-protector-strong -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -O3)
+Time spent: 19% 29x opt_clean (0 sec), 18% 33x opt_expr (0 sec), ...

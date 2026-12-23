@@ -1,0 +1,15 @@
+read_verilog -sv spi_master.sv
+hierarchy -check -top spi_master
+
+synth -top spi_master -noabc
+dfflibmap -liberty "@SKY130_LIB@" -dont_use *lpflow* -dont_use *edf*
+abc -liberty "@SKY130_LIB@" -dont_use *lpflow* -dont_use *_0 -D 10000
+opt_clean -purge
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+
+read_liberty -overwrite -setattr liberty_cell -lib "@SKY130_LIB@"
+check
+tee -o reports/baseline/stat_sky130.txt stat -liberty "@SKY130_LIB@"
+
+write_verilog -noattr netlist/baseline/spi_master_sky130.v
+write_json netlist/baseline/spi_master_sky130.json

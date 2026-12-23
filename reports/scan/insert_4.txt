@@ -1,0 +1,2 @@
+scan flops: 403   chains: 4   lengths: [101, 101, 101, 100]
+CHECK: PASS

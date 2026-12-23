@@ -1,0 +1,3 @@
+chain 0: length 403
+FLUSH: PASS (1 chain(s), 0 mismatches)
+scripts/tb_flush.sv:51: $finish called at 4680000 (1ps)

@@ -1,0 +1,15 @@
+read_verilog -sv spi_master.sv
+hierarchy -check -top spi_master
+
+synth -top spi_master -noabc
+dfflibmap -liberty "/home/krupa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib" -dont_use *lpflow* -dont_use *edf*
+abc -liberty "/home/krupa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib" -dont_use *lpflow* -dont_use *_0 -D 10000
+opt_clean -purge
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+
+read_liberty -overwrite -setattr liberty_cell -lib "/home/krupa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+check
+tee -o reports/baseline/stat_sky130.txt stat -liberty "/home/krupa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+
+write_verilog -noattr netlist/baseline/spi_master_sky130.v
+write_json netlist/baseline/spi_master_sky130.json

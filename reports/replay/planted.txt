@@ -1,0 +1,5 @@
+MISMATCH pattern 106 chain 1 position 37: got 0 expected 1
+patterns 243  chains 4  cycles 24887  compares 107163
+output mismatches 0  scan-out mismatches 1  failing patterns 1
+REPLAY: FAIL (1 mismatches)
+scripts/tb_replay.sv:89: $finish called at 248870000 (1ps)

@@ -1,0 +1,26 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Parser-generated files
+parser.out
+parsetab.py
+
+# Compiled simulation outputs
+*.vvp
+*.vcd
+*.fst
+*.core
+
+# Temporary crash/debug directories
+thr*/
+
+# Large raw ATPG outputs
+netlist/scan/*.raw_tv.json
+
+# Oversized intermediate ATPG log
+reports/atpg_run1.txt
+
+# Editor and OS files
+*~
+.DS_Store

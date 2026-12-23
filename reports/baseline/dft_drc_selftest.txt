@@ -1,0 +1,8 @@
+[OK ] clean         expected {'R1': 'PASS', 'R2': 'PASS', 'R3': 'N/A', 'R4': 'PASS'}  got {'R1': 'PASS', 'R2': 'PASS', 'R3': 'N/A', 'R4': 'PASS'}
+[OK ] latch         expected {'R1': 'FAIL'}  got {'R1': 'FAIL', 'R2': 'PASS', 'R3': 'N/A', 'R4': 'PASS'}
+[OK ] derived_clk   expected {'R2': 'FAIL'}  got {'R1': 'PASS', 'R2': 'FAIL', 'R3': 'N/A', 'R4': 'PASS'}
+[OK ] gated_clk     expected {'R2': 'FAIL'}  got {'R1': 'PASS', 'R2': 'FAIL', 'R3': 'N/A', 'R4': 'PASS'}
+[OK ] gated_bypass  expected {'R2': 'PASS'}  got {'R1': 'PASS', 'R2': 'PASS', 'R3': 'N/A', 'R4': 'PASS'}
+[OK ] async_rst     expected {'R3': 'FAIL'}  got {'R1': 'PASS', 'R2': 'PASS', 'R3': 'FAIL', 'R4': 'PASS'}
+[OK ] comb_loop     expected {'R4': 'FAIL'}  got {'R1': 'PASS', 'R2': 'PASS', 'R3': 'N/A', 'R4': 'FAIL'}
+SELFTEST: ALL MUTANTS BEHAVED AS EXPECTED
